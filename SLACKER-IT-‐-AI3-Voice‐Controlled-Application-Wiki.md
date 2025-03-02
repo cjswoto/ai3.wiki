@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>SLACKER IT - AI3 Voice-Controlled Application Wiki</title>
-</head>
-<body>
-
-<h1>AI3 Voice-Controlled Application Wiki</h1>
+# AI3 Voice-Controlled Application
 
 <h2>Overview</h2>
 <p>
