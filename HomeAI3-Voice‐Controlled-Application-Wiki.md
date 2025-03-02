@@ -10,26 +10,45 @@
 
 <h2>Overview</h2>
 <p>
-  The AI3 application is a Python-based voice-controlled system that uses speech recognition and text-to-speech to interact with users via voice commands. It features a Tkinter graphical interface, integrates natural language processing and web automation, and uses a pre-trained language model (GPT-Neo) to generate responses. The application listens for specific voice commands (e.g., saying "AI3") and executes actions such as browsing to a URL, submitting prompts to a language model, or switching voices/models.
+  The AI3 application is a Python-based voice-controlled system that uses speech recognition and text-to-speech to interact with users via voice commands. It features a Tkinter graphical interface, integrates natural language processing and web automation, and uses a pre-trained language model (GPT-Neo) to generate responses. The application listens for specific voice commands (for example, saying "AI3") and executes actions such as browsing to a URL, submitting prompts, or switching voices/models.
 </p>
 
 <h2>Key Features</h2>
 <ul>
   <li><strong>Voice Wake-Up and Command Recognition:</strong> Starts in a “sleeping” state until the wake-up command is spoken.</li>
-  <li><strong>Text-to-Speech:</strong> Uses pyttsx3 to convert text messages into spoken words for auditory feedback.</li>
-  <li><strong>Speech Recognition:</strong> Employs the SpeechRecognition library to capture and interpret voice commands.</li>
+  <li><strong>Text-to-Speech:</strong> Uses pyttsx3 to convert text messages into audible speech.</li>
+  <li><strong>Speech Recognition:</strong> Utilizes the SpeechRecognition library to capture and interpret voice commands.</li>
   <li><strong>Graphical User Interface:</strong> Built with Tkinter to display status messages, prompt input, response output, and logs.</li>
   <li><strong>Web Automation and Response Generation:</strong> Uses Playwright for web browsing actions and Hugging Face Transformers (GPT-Neo) for generating responses.</li>
   <li><strong>Dynamic Command Handling:</strong> Loads command logic from an external JSON file (<code>command_logic.json</code>) that maps specific voice commands to actions.</li>
 </ul>
+
+<h2>Dependencies & Installation</h2>
+<p>
+  Before running the application, ensure you have all the required dependencies installed in your virtual environment. Use the following pip commands:
+</p>
+<pre>
+pip install SpeechRecognition
+pip install pyttsx3
+pip install transformers
+pip install torch
+pip install playwright
+pip install Pillow
+</pre>
+<p>
+  After installing Playwright, install the necessary browser binaries with:
+</p>
+<pre>
+playwright install
+</pre>
 
 <h2>Architecture & Components</h2>
 <ol>
   <li>
     <strong>Voice Processing and TTS:</strong>
     <ul>
-      <li><code>SpeechRecognition</code> captures audio from the microphone and converts it to text via Google's API.</li>
-      <li><code>pyttsx3</code> converts text messages into audible speech for feedback.</li>
+      <li><code>SpeechRecognition</code> captures audio from your microphone and converts it to text using Google’s speech API.</li>
+      <li><code>pyttsx3</code> converts text into speech for auditory feedback.</li>
     </ul>
   </li>
   <li>
@@ -43,38 +62,38 @@
     <strong>Command Logic:</strong>
     <ul>
       <li>The system reads an external JSON file (<code>command_logic.json</code>) that defines each available voice command, its associated action, status message, and next mode.</li>
-      <li>This allows for flexible, dynamic mapping of spoken phrases to application behaviors.</li>
+      <li>This enables flexible mapping of spoken phrases (e.g., "ai3 submit prompt", "ai3 next voice") to specific behaviors.</li>
     </ul>
   </li>
   <li>
     <strong>Response Generation and Web Automation:</strong>
     <ul>
-      <li>Loads a pre-trained language model (GPT-Neo) and its tokenizer to generate responses from prompts.</li>
-      <li>Utilizes Playwright and Python’s <code>webbrowser</code> module to automate web navigation based on commands.</li>
+      <li>Loads a pre-trained language model (GPT-Neo) and its tokenizer to generate responses from user prompts.</li>
+      <li>Uses Playwright and Python’s <code>webbrowser</code> module to automate web navigation based on commands.</li>
     </ul>
   </li>
 </ol>
 
 <h2>User Guide</h2>
 <p>
-  This section provides detailed instructions on how to set up and use the AI3 application.
+  This section provides detailed instructions on setting up and using the AI3 application.
 </p>
 
 <h3>Pre-requisites</h3>
 <ul>
   <li>Ensure your computer’s microphone is properly connected and configured.</li>
-  <li>Install all required dependencies, such as SpeechRecognition, pyttsx3, transformers, playwright, etc.</li>
-  <li>Make sure there is no local file named <code>speech_recognition.py</code> in your project to avoid import conflicts.</li>
+  <li>Install all required dependencies using the pip commands listed above.</li>
+  <li>Make sure there is no local file named <code>speech_recognition.py</code> in your project directory to avoid import conflicts.</li>
 </ul>
 
 <h3>Launching the Application</h3>
 <ol>
   <li>Open a terminal or your preferred Python IDE.</li>
-  <li>Activate your virtual environment if not already active.</li>
+  <li>Activate your virtual environment if it is not already active.</li>
   <li>Run the main script (for example, <code>AI3v19.py</code>) using:
     <br><code>python AI3v19.py</code>
   </li>
-  <li>The GUI will open with a status message reading: 
+  <li>The GUI will open with a status message reading:
     <br><em>"Currently sleeping. Say 'AI3' to wake up or 'ChatGPT' to open the chat."</em>
   </li>
 </ol>
@@ -84,27 +103,26 @@
   <li>
     <strong>Waking Up the System:</strong>
     <ul>
-      <li>Speak the wake-up word <strong>"AI3"</strong> clearly into your microphone. This changes the system from the “monitor” state to an active state ready to receive further commands.</li>
+      <li>Speak the wake-up word <strong>"AI3"</strong> clearly into your microphone. This switches the system from “monitor” mode to an active state ready to receive further commands.</li>
     </ul>
   </li>
   <li>
     <strong>Submitting a Prompt:</strong>
     <ul>
-      <li>In either "monitor", "listening", or "command" mode, say <strong>"ai3 submit prompt"</strong> to capture the prompt entered in the text area and process it.</li>
-      <li>The system will then generate a response using the language model and display it in the response area, while also speaking the response aloud.</li>
+      <li>Say <strong>"ai3 submit prompt"</strong> to capture the text entered in the prompt area and have the system process it. The generated response will be displayed and spoken aloud.</li>
     </ul>
   </li>
   <li>
     <strong>Switching Voices and Models:</strong>
     <ul>
       <li>Say <strong>"ai3 next voice"</strong> to cycle through the available text-to-speech voices.</li>
-      <li>Say <strong>"ai3 next model"</strong> to switch between different language models (e.g., GPT-Neo variants).</li>
+      <li>Say <strong>"ai3 next model"</strong> to switch between different language models (for example, among GPT-Neo variants).</li>
     </ul>
   </li>
   <li>
     <strong>Browsing Mode:</strong>
     <ul>
-      <li>Say <strong>"ai3 go to"</strong> to initiate browsing mode. The system will listen for a website name and then navigate to the constructed URL (e.g., "ai3 go to wikipedia" opens "https://www.wikipedia").</li>
+      <li>Say <strong>"ai3 go to"</strong> to enter browsing mode. The system will listen for a website name and then navigate to the corresponding URL (e.g., "ai3 go to wikipedia" opens "https://www.wikipedia").</li>
       <li>To exit browsing mode, say <strong>"ai3 exit"</strong>.</li>
     </ul>
   </li>
@@ -117,7 +135,7 @@
   <li>
     <strong>Recording a Message:</strong>
     <ul>
-      <li>Say <strong>"ai3 record message"</strong> (or "ai3 record") to begin recording a message; this typically updates the status and transitions the system into a listening state.</li>
+      <li>Say <strong>"ai3 record message"</strong> (or "ai3 record") to begin recording, which updates the status and transitions the system into a listening state.</li>
     </ul>
   </li>
   <li>
@@ -128,113 +146,61 @@
   </li>
 </ol>
 
-<h2>Detailed Command Manual</h2>
-<p>
-  The following commands are defined in the <code>command_logic.json</code> file. They are organized by mode and include the specific actions, messages, and state transitions.
-</p>
+<h2>Troubleshooting</h2>
+<ul>
+  <li>
+    <strong>Module Attribute Error:</strong>  
+    If you receive an error such as 
+    <br><code>AttributeError: module 'speech_recognition' has no attribute 'Recognizer'</code>,
+    ensure that no file named <code>speech_recognition.py</code> exists in your project directory.
+  </li>
+  <li>
+    <strong>Wake-Up Command Not Recognized:</strong>  
+    Check that your microphone is correctly configured, ambient noise is minimized, and that the wake-up word ("AI3") is defined in the command logic.
+  </li>
+  <li>
+    <strong>Dependency Issues:</strong>  
+    Confirm all required libraries are installed in your virtual environment.
+  </li>
+</ul>
 
+<h2>Command Logic</h2>
+<p>
+  The application uses an external JSON file (<code>command_logic.json</code>) to define available commands and actions. The commands are organized by mode:
+</p>
 <h3>Monitor Mode</h3>
 <ul>
-  <li><strong>"ai3 submit prompt"</strong>
-    <ul>
-      <li>Action: <em>submit</em></li>
-      <li>Message: <em>"ai3 submitting prompt."</em></li>
-      <li>Next Mode: <em>listening</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 close app"</strong>
-    <ul>
-      <li>Action: <em>close</em></li>
-      <li>Message: <em>"ai3 closing down."</em></li>
-      <li>Next Mode: (terminates the application)</li>
-    </ul>
-  </li>
-  <li><strong>"ai3 open gpt"</strong>
-    <ul>
-      <li>Action: <em>chat_gpt_command</em></li>
-      <li>Message: <em>"ai3 opening ChatGPT."</em></li>
-      <li>Next Mode: <em>monitor</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 record message"</strong>
-    <ul>
-      <li>Action: <em>update_status</em></li>
-      <li>Message: <em>"ai3 recording."</em></li>
-      <li>Next Mode: <em>listening</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 next voice"</strong>
-    <ul>
-      <li>Action: <em>next_voice</em></li>
-      <li>Message: <em>"Switching to the next voice."</em></li>
-      <li>Next Mode: <em>command</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 next model"</strong>
-    <ul>
-      <li>Action: <em>next_model</em></li>
-      <li>Message: <em>"Switching to the next model."</em></li>
-      <li>Next Mode: <em>command</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 go to"</strong>
-    <ul>
-      <li>Action: <em>go_to</em></li>
-      <li>Message: <em>"Switching to browsing mode."</em></li>
-      <li>Next Mode: <em>browsing</em></li>
-    </ul>
-  </li>
+  <li><strong>"ai3 submit prompt"</strong>: Submits the entered prompt (action: submit, message: "ai3 submitting prompt.", next mode: listening).</li>
+  <li><strong>"ai3 close app"</strong>: Closes the application (action: close, message: "ai3 closing down.", next mode: exit).</li>
+  <li><strong>"ai3 open gpt"</strong>: Opens ChatGPT in your browser (action: chat_gpt_command, message: "ai3 opening ChatGPT.", next mode: monitor).</li>
+  <li><strong>"ai3 record message"</strong>: Starts recording (action: update_status, message: "ai3 recording.", next mode: listening).</li>
+  <li><strong>"ai3 next voice"</strong>: Switches to the next voice (action: next_voice, message: "Switching to the next voice.", next mode: command).</li>
+  <li><strong>"ai3 next model"</strong>: Switches to the next model (action: next_model, message: "Switching to the next model.", next mode: command).</li>
+  <li><strong>"ai3 go to"</strong>: Enters browsing mode (action: go_to, message: "Switching to browsing mode.", next mode: browsing).</li>
 </ul>
-
 <h3>Listening Mode</h3>
 <ul>
-  <li><strong>"ai3 exit"</strong>
-    <ul>
-      <li>Action: <em>update_status</em></li>
-      <li>Message: <em>"ai3 going to sleep."</em></li>
-      <li>Next Mode: <em>monitor</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 submit prompt"</strong>
-    <ul>
-      <li>Action: <em>submit</em></li>
-      <li>Message: <em>"ai3 submitting prompt."</em></li>
-      <li>Next Mode: <em>listening</em></li>
-    </ul>
-  </li>
+  <li><strong>"ai3 exit"</strong>: Exits listening mode and returns to monitor mode (action: update_status, message: "ai3 going to sleep.", next mode: monitor).</li>
+  <li><strong>"ai3 submit prompt"</strong>: Submits the prompt (action: submit, message: "ai3 submitting prompt.", next mode: listening).</li>
 </ul>
-
 <h3>Command Mode</h3>
 <ul>
-  <li><strong>"ai3 submit prompt"</strong>
-    <ul>
-      <li>Action: <em>submit</em></li>
-      <li>Message: <em>"ai3 submitting prompt."</em></li>
-      <li>Next Mode: <em>listening</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 exit"</strong>
-    <ul>
-      <li>Action: <em>exit</em></li>
-      <li>Message: <em>"ai3 going to sleep."</em></li>
-      <li>Next Mode: <em>monitor</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 close"</strong>
-    <ul>
-      <li>Action: <em>close</em></li>
-      <li>Message: <em>"ai3 closing down."</em></li>
-      <li>Next Mode: (terminates the application)</li>
-    </ul>
-  </li>
-  <li><strong>"ai3 record"</strong>
-    <ul>
-      <li>Action: <em>update_status</em></li>
-      <li>Message: <em>"ai3 recording."</em></li>
-      <li>Next Mode: <em>listening</em></li>
-    </ul>
-  </li>
-  <li><strong>"ai3 next voice"</strong>
-    <ul>
-      <li>Action: <em>next_voice</em></li>
-      <li>Message: <em>"Switching to the
+  <li><strong>"ai3 submit prompt"</strong>: Submits the prompt (action: submit, message: "ai3 submitting prompt.", next mode: listening).</li>
+  <li><strong>"ai3 exit"</strong>: Exits command mode and returns to monitor mode (action: exit, message: "ai3 going to sleep.", next mode: monitor).</li>
+  <li><strong>"ai3 close"</strong>: Closes the application (action: close, message: "ai3 closing down.", next mode: exit).</li>
+  <li><strong>"ai3 record"</strong>: Starts recording (action: update_status, message: "ai3 recording.", next mode: listening).</li>
+  <li><strong>"ai3 next voice"</strong>: Switches to the next voice (action: next_voice, message: "Switching to the next voice.", next mode: command).</li>
+  <li><strong>"ai3 next model"</strong>: Switches to the next model (action: next_model, message: "Switching to the next model.", next mode: command).</li>
+</ul>
+<h3>Browsing Mode</h3>
+<ul>
+  <li><strong>"ai3 exit"</strong>: Exits browsing mode and returns to monitor mode (action: update_status, message: "Exiting browsing mode.", next mode: monitor).</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>
+  The AI3 Voice-Controlled Application provides a comprehensive, hands-free interface for interacting with your computer. It integrates voice recognition, text-to-speech, web automation, and language model responses, all configured via a detailed command logic file. Follow the detailed instructions and dependency installations above to set up and use the system. For further customization, refer to the <code>command_logic.json</code> file and adjust the mappings as needed.
+</p>
+
+</body>
+</html>
